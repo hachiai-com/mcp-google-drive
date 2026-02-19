@@ -602,7 +602,7 @@ const DownloadFileSchema = z.object({
 // -----------------------------------------------------------------------------
 const server = new Server(
   {
-    name: "google-drive-mcp",
+    name: "mcp-google-drive",
     version: VERSION,
   },
   {
@@ -3671,7 +3671,7 @@ function showHelp(): void {
 Google Drive MCP Server v${VERSION}
 
 Usage:
-  npx @yourusername/google-drive-mcp [command]
+  npx @hachiai/mcp-google-drive [command]
 
 Commands:
   auth     Run the authentication flow
@@ -3680,10 +3680,10 @@ Commands:
   help     Show this help message
 
 Examples:
-  npx @yourusername/google-drive-mcp auth
-  npx @yourusername/google-drive-mcp start
-  npx @yourusername/google-drive-mcp version
-  npx @yourusername/google-drive-mcp
+  npx @hachiai/mcp-google-drive auth
+  npx @hachiai/mcp-google-drive start
+  npx @hachiai/mcp-google-drive version
+  npx @hachiai/mcp-google-drive
 
 Environment Variables:
   GOOGLE_DRIVE_OAUTH_CREDENTIALS   Path to OAuth credentials file

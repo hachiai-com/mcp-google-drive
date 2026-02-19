@@ -24,7 +24,7 @@ export function getSecureTokenPath(): string {
   const configHome = process.env.XDG_CONFIG_HOME || 
     path.join(os.homedir(), '.config');
   
-  const tokenDir = path.join(configHome, 'google-drive-mcp');
+  const tokenDir = path.join(configHome, 'mcp-google-drive');
   return path.join(tokenDir, 'tokens.json');
 }
 

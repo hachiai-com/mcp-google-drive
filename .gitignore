@@ -24,7 +24,7 @@ client_secret_*
 google-tokens.json
 .gcp-saved-tokens.json
 .config/
-~/.config/google-drive-mcp/
+~/.config/mcp-google-drive/
 
 # OS files
 .DS_Store

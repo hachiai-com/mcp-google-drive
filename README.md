@@ -120,18 +120,18 @@ You can run the server directly without installation:
 
 ```bash
 # Run the server (authentication happens automatically on first run)
-npx @piotr-agier/google-drive-mcp
+npx @hachiai/mcp-google-drive
 
 # Optional: Run authentication manually if needed
-npx @piotr-agier/google-drive-mcp auth
+npx @hachiai/mcp-google-drive auth
 ```
 
 ### Option 2: Local Installation
 
 1. Clone and install:
    ```bash
-   git clone https://github.com/piotr-agier/google-drive-mcp.git
-   cd google-drive-mcp
+   git clone https://github.com/hachiai/mcp-google-drive.git
+   cd mcp-google-drive
    npm install
    ```
 
@@ -157,7 +157,7 @@ npx @piotr-agier/google-drive-mcp auth
 1. **Authenticate locally first** - Docker containers cannot open browsers for OAuth:
    ```bash
    # Using npx
-   npx @piotr-agier/google-drive-mcp auth
+   npx @hachiai/mcp-google-drive auth
    
    # Or using local installation
    npm run auth
@@ -165,7 +165,7 @@ npx @piotr-agier/google-drive-mcp auth
 
 2. **Verify token location**:
    ```bash
-   ls -la ~/.config/google-drive-mcp/tokens.json
+   ls -la ~/.config/mcp-google-drive/tokens.json
    ```
 
 ### Building the Docker Image
@@ -178,7 +178,7 @@ npx @piotr-agier/google-drive-mcp auth
 
 2. **Build the Docker image**:
    ```bash
-   docker build -t google-drive-mcp .
+   docker build -t mcp-google-drive .
    ```
 
 ### Running the Docker Container
@@ -188,8 +188,8 @@ Run the container with your credentials and tokens mounted:
 ```bash
 docker run -it \
   -v /path/to/gcp-oauth.keys.json:/config/gcp-oauth.keys.json:ro \
-  -v ~/.config/google-drive-mcp/tokens.json:/config/tokens.json \
-  google-drive-mcp
+  -v ~/.config/mcp-google-drive/tokens.json:/config/tokens.json \
+  mcp-google-drive
 ```
 
 **Important Notes:**
@@ -214,8 +214,8 @@ Add this configuration to use the Docker container with Claude Desktop:
         "-v",
         "/path/to/gcp-oauth.keys.json:/config/gcp-oauth.keys.json:ro",
         "-v",
-        "/Users/yourname/.config/google-drive-mcp/tokens.json:/config/tokens.json",
-        "google-drive-mcp"
+        "/Users/yourname/.config/mcp-google-drive/tokens.json:/config/tokens.json",
+        "mcp-google-drive"
       ]
     }
   }
@@ -249,8 +249,8 @@ Authentication tokens are stored securely following the XDG Base Directory speci
 | Priority | Location | Configuration |
 |----------|----------|---------------|
 | 1 | Custom path | Set `GOOGLE_DRIVE_MCP_TOKEN_PATH` environment variable |
-| 2 | XDG Config | `$XDG_CONFIG_HOME/google-drive-mcp/tokens.json` |
-| 3 | Default | `~/.config/google-drive-mcp/tokens.json` |
+| 2 | XDG Config | `$XDG_CONFIG_HOME/mcp-google-drive/tokens.json` |
+| 3 | Default | `~/.config/mcp-google-drive/tokens.json` |
 
 **Security Notes:**
 - Tokens are created with secure permissions (0600)
@@ -271,7 +271,7 @@ Add the server to your Claude Desktop configuration:
   "mcpServers": {
     "google-drive": {
       "command": "npx",
-      "args": ["@piotr-agier/google-drive-mcp"],
+      "args": ["@hachiai/mcp-google-drive"],
       "env": {
         "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "/path/to/your/gcp-oauth.keys.json"
       }
@@ -286,7 +286,7 @@ Add the server to your Claude Desktop configuration:
   "mcpServers": {
     "google-drive": {
       "command": "node",
-      "args": ["/absolute/path/to/google-drive-mcp/dist/index.js"],
+      "args": ["/absolute/path/to/mcp-google-drive/dist/index.js"],
       "env": {
         "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "/path/to/your/gcp-oauth.keys.json"
       }
@@ -517,7 +517,7 @@ The server uses OAuth 2.0 for secure authentication:
 1. Server detects missing tokens and starts local auth server
 2. Your browser opens to Google's consent page
 3. Grant the requested permissions
-4. Tokens are saved securely to `~/.config/google-drive-mcp/tokens.json`
+4. Tokens are saved securely to `~/.config/mcp-google-drive/tokens.json`
 5. Server continues startup
 
 ### Token Management
@@ -534,7 +534,7 @@ Run the auth command when you need to:
 
 ```bash
 # Using npx
-npx @piotr-agier/google-drive-mcp auth
+npx @hachiai/mcp-google-drive auth
 
 # Using local installation
 npm run auth
@@ -577,7 +577,7 @@ If you need to revoke the Google Drive MCP's access to your Google account:
 3. Click on it and select "Remove Access"
 4. Clear local tokens to complete the revocation:
    ```bash
-   rm ~/.config/google-drive-mcp/tokens.json
+   rm ~/.config/mcp-google-drive/tokens.json
    ```
 
 After revoking access, you'll need to re-authenticate the next time you use the server.
@@ -615,7 +615,7 @@ lsof -i :3000-3004
 kill -9 <PID>
 
 # Re-run authentication
-npx @piotr-agier/google-drive-mcp auth
+npx @hachiai/mcp-google-drive auth
 ```
 
 #### "Tokens expired" or "Invalid grant"
@@ -626,8 +626,8 @@ npx @piotr-agier/google-drive-mcp auth
 **Solution:**
 ```bash
 # Clear old tokens and re-authenticate
-rm ~/.config/google-drive-mcp/tokens.json
-npx @piotr-agier/google-drive-mcp auth
+rm ~/.config/mcp-google-drive/tokens.json
+npx @hachiai/mcp-google-drive auth
 ```
 
 **For production:**
@@ -642,7 +642,7 @@ npx @piotr-agier/google-drive-mcp auth
 **Solution:**
 1. Go to [Google Account Permissions](https://myaccount.google.com/permissions)
 2. Find and remove access for "Google Drive MCP" 
-3. Clear local tokens: `rm ~/.config/google-drive-mcp/tokens.json`
+3. Clear local tokens: `rm ~/.config/mcp-google-drive/tokens.json`
 4. Re-authenticate to grant all required scopes
 5. Verify the consent screen shows ALL scopes including full Drive access
 
@@ -687,16 +687,16 @@ Error: Google Sheets API has not been used in project...
 **Solution:**
 ```bash
 # 1. Authenticate outside Docker first
-npx @piotr-agier/google-drive-mcp auth
+npx @hachiai/mcp-google-drive auth
 
 # 2. Verify tokens exist
-ls -la ~/.config/google-drive-mcp/tokens.json
+ls -la ~/.config/mcp-google-drive/tokens.json
 
 # 3. Run Docker with tokens mounted
 docker run -it \
   -v $(pwd)/gcp-oauth.keys.json:/config/gcp-oauth.keys.json:ro \
-  -v ~/.config/google-drive-mcp/tokens.json:/config/tokens.json \
-  google-drive-mcp
+  -v ~/.config/mcp-google-drive/tokens.json:/config/tokens.json \
+  mcp-google-drive
 ```
 
 #### "npm ci failed" during Docker build
@@ -709,7 +709,7 @@ npm install
 npm run build
 
 # Then build Docker image
-docker build -t google-drive-mcp .
+docker build -t mcp-google-drive .
 ```
 
 The Dockerfile expects the `dist/` directory to exist from your local build.
@@ -720,10 +720,10 @@ The Dockerfile expects the `dist/` directory to exist from your local build.
 **Solution:** Ensure the token file is mounted with write permissions:
 ```bash
 # Correct: tokens can be updated
--v ~/.config/google-drive-mcp/tokens.json:/config/tokens.json
+-v ~/.config/mcp-google-drive/tokens.json:/config/tokens.json
 
 # Wrong: read-only mount prevents token refresh
--v ~/.config/google-drive-mcp/tokens.json:/config/tokens.json:ro
+-v ~/.config/mcp-google-drive/tokens.json:/config/tokens.json:ro
 ```
 
 ### Debug Mode
@@ -731,22 +731,22 @@ The Dockerfile expects the `dist/` directory to exist from your local build.
 Enable detailed logging:
 ```bash
 # Set debug environment variable
-export DEBUG=google-drive-mcp:*
-npx @piotr-agier/google-drive-mcp
+export DEBUG=mcp-google-drive:*
+npx @hachiai/mcp-google-drive
 ```
 
 ### Getting Help
 
 1. **Check logs**: Server logs errors to stderr
-2. **Verify setup**: Run `npx @piotr-agier/google-drive-mcp help`
-3. **Test auth**: Run `npx @piotr-agier/google-drive-mcp auth`
-4. **Report issues**: [GitHub Issues](https://github.com/piotr-agier/google-drive-mcp/issues)
+2. **Verify setup**: Run `npx @hachiai/mcp-google-drive help`
+3. **Test auth**: Run `npx @hachiai/mcp-google-drive auth`
+4. **Report issues**: [GitHub Issues](https://github.com/hachiai/mcp-google-drive/issues)
 
 ## Development
 
 ### Project Structure
 ```
-google-drive-mcp/
+mcp-google-drive/
 ├── src/                    # Source code
 │   ├── index.ts           # Main server implementation
 │   ├── auth.ts            # Main authentication module
@@ -798,8 +798,8 @@ npm run typecheck # Type checking without compilation
 **Optional** (for customization):
 | Variable | Description | Default | Example |
 |----------|-------------|---------|---------|
-| `GOOGLE_DRIVE_MCP_TOKEN_PATH` | Override token storage location | `~/.config/google-drive-mcp/tokens.json` | `/custom/path/tokens.json` |
-| `DEBUG` | Enable debug logging | (disabled) | `google-drive-mcp:*` |
+| `GOOGLE_DRIVE_MCP_TOKEN_PATH` | Override token storage location | `~/.config/mcp-google-drive/tokens.json` | `/custom/path/tokens.json` |
+| `DEBUG` | Enable debug logging | (disabled) | `mcp-google-drive:*` |
 
 #### System Variables (used by the codebase if present)
 
@@ -833,8 +833,8 @@ Contributions are welcome! Please:
 
 ## Support
 
-- 📚 [Documentation](https://github.com/piotr-agier/google-drive-mcp)
-- 🐛 [Issue Tracker](https://github.com/piotr-agier/google-drive-mcp/issues)
+- 📚 [Documentation](https://github.com/hachiai/mcp-google-drive)
+- 🐛 [Issue Tracker](https://github.com/hachiai/mcp-google-drive/issues)
 
 ## Acknowledgments
 
